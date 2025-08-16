@@ -1,0 +1,28 @@
+$color-bg: #f6f7fb;
+
+.main {
+  &__container {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: $color-bg;
+  }
+
+  ::ng-deep app-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  &__content {
+    padding: 20px;
+    max-width: 1200px;
+    width: 100%;
+    margin-inline: auto;
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .main__content { padding: 14px; }
+}

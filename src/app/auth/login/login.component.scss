@@ -1,0 +1,215 @@
+@import '../../../styles/variables';
+
+.login {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: $font-primary;
+  background: #f7f8fb;
+
+  &__panel {
+    width: min(420px, 92vw);
+    padding: 28px;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #111827;
+    border: 1px solid #eef0f4;
+    box-shadow: 0 10px 30px rgba(17, 24, 39, .08);
+  }
+
+  &__title {
+    margin: 0 0 18px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  &__form {
+    display: grid;
+    gap: 16px;
+  }
+
+  &__field {
+    display: grid;
+    gap: 8px;
+  }
+
+  &__label {
+    font-size: .9rem;
+    font-weight: 600;
+    color: #374151;
+  }
+
+  &__input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    color: #111827;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+
+    &::placeholder { color: #9ca3af; }
+
+    &:focus {
+      border-color: $color-blue;       
+      box-shadow: 0 0 0 3px rgba(22, 15, 65, .15); 
+      background: #ffffff;
+    }
+
+    &:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+  }
+
+  &__btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color .2s, transform .2s, box-shadow .2s;
+
+    &:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    &--continuar {
+      color: $color-white;
+      background-color: $color-blue;          // #160F41
+      box-shadow: 0 6px 14px rgba(17, 24, 39, .12);
+
+      &:hover:not(:disabled) {
+        background-color: darken($color-blue, 6%);
+        transform: translateY(-1px);
+      }
+      &:active:not(:disabled) {
+        background-color: darken($color-blue, 10%);
+        transform: translateY(0);
+      }
+    }
+  }
+
+  @media (max-width: 420px) {
+    & { padding: 16px; }
+    &__panel { padding: 22px; }
+  }
+}
+
+.login__hint {
+  margin-top: 12px;
+  text-align: center;
+  color: #6b7280;
+  font-size: .92rem;
+}
+
+.login__link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: $color-magenta;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+
+:host ::ng-deep .p-dialog-mask {
+  background: rgba(15, 23, 42, .35);
+  backdrop-filter: blur(4px);
+}
+
+
+:host ::ng-deep .register-dialog.p-dialog {
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(17, 24, 39, .18);
+}
+
+:host ::ng-deep .register-dialog .p-dialog-header {
+  padding: 10px 14px;
+  border-bottom: 1px solid #eef0f4;
+  font-weight: 800;
+  color: #111827;
+}
+
+:host ::ng-deep .register-dialog .p-dialog-content {
+  padding: 16px 14px 8px;
+  color: #111827;
+}
+
+:host ::ng-deep .register-dialog .p-inputtext,
+:host ::ng-deep .register-dialog .p-dropdown {
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  width: 100%;
+}
+
+:host ::ng-deep .register-dialog .p-inputtext:focus,
+:host ::ng-deep .register-dialog .p-dropdown.p-focus {
+  border-color: $color-magenta;
+  box-shadow: 0 0 0 3px rgba($color-magenta, .18);
+  outline: 0;
+}
+
+
+:host ::ng-deep .register-dialog .p-fluid { display: grid; gap: 12px; }
+:host ::ng-deep .register-dialog .p-field {
+  display: grid; grid-template-columns: 1fr; gap: 6px; margin: 0;
+}
+:host ::ng-deep .register-dialog .p-field label {
+  display: block; font-weight: 700; color: #111827; margin: 0;
+}
+:host ::ng-deep .register-dialog .p-error { margin-top: 4px; display: block; }
+
+
+.register-dialog__actions {
+  display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;
+}
+:host ::ng-deep .register-dialog__btn.p-button {
+  border-radius: 10px;
+  height: 38px;
+  padding: 0 1rem;
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgba(17, 24, 39, .06);
+  transition: background-color .18s, color .18s, border-color .18s, transform .12s, box-shadow .18s;
+}
+:host ::ng-deep .register-dialog__btn--cancel.p-button {
+  background: #fff; color: $color-magenta; border: 2px solid $color-magenta;
+}
+:host ::ng-deep .register-dialog__btn--cancel.p-button:hover { background: rgba($color-magenta, .06); transform: translateY(-1px); }
+:host ::ng-deep .register-dialog__btn--save.p-button {
+  background: $color-magenta; color: $color-white; border: 0;
+}
+:host ::ng-deep .register-dialog__btn--save.p-button:hover { background: darken($color-magenta, 6%); transform: translateY(-1px); }
+
+
+:host ::ng-deep .register-dialog .p-field label {
+  font-size: .9rem;        
+  font-weight: 600;      
+  color: #374151;          
+  margin: 0;                
+}
+
+
+:host ::ng-deep .register-dialog .p-inputtext {
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+}
+:host ::ng-deep .register-dialog .p-inputtext:focus {
+  border-color: #160F41;             
+  box-shadow: 0 0 0 3px rgba(22, 15, 65, .15);
+  outline: 0;
+}
+

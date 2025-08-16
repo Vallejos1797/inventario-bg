@@ -1,0 +1,54 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [style]="{ width: '420px' }"
+  styleClass="provider-dialog"
+  header="{{ provider ? 'Editar Proveedor' : 'Nuevo Proveedor' }}"
+  (onHide)="onHide()"
+>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="p-fluid">
+      <div class="p-field mb-3">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" pInputText formControlName="nombre" />
+        <small *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched" class="p-error">
+          Nombre requerido
+        </small>
+      </div>
+
+      <div class="p-field mb-3">
+        <label for="contacto">Email de contacto</label>
+        <input id="contacto" type="email" pInputText formControlName="contacto" />
+        <small *ngIf="form.get('contacto')?.invalid && form.get('contacto')?.touched" class="p-error">
+          Email válido requerido
+        </small>
+      </div>
+
+      <div class="p-field mb-3">
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" type="text" pInputText formControlName="telefono" />
+        <small *ngIf="form.get('telefono')?.invalid && form.get('telefono')?.touched" class="p-error">
+          Teléfono requerido
+        </small>
+      </div>
+    </div>
+
+    <div class="provider-dialog__actions">
+      <button
+        pButton
+        type="button"
+        label="Cancelar"
+        class="provider-dialog__btn provider-dialog__btn--cancel"
+        (click)="onHide()">
+      </button>
+
+      <button
+        pButton
+        type="submit"
+        label="Guardar"
+        class="provider-dialog__btn provider-dialog__btn--save"
+        [disabled]="form.invalid">
+      </button>
+    </div>
+  </form>
+</p-dialog>

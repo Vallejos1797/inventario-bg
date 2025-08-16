@@ -1,0 +1,72 @@
+<p-toast></p-toast>
+
+<div class="{{baseClass}}">
+  <div class="{{baseClass}}__panel">
+    <h2 class="{{baseClass}}__title">Iniciar Sesión</h2>
+
+    <form class="{{baseClass}}__form" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <label class="{{baseClass}}__field">
+        <span class="{{baseClass}}__label">Usuario</span>
+        <input class="{{baseClass}}__input" type="text" formControlName="nombre" placeholder="Escribe tu usuario" />
+      </label>
+
+      <label class="{{baseClass}}__field">
+        <span class="{{baseClass}}__label">Contraseña</span>
+        <input class="{{baseClass}}__input" type="password" formControlName="password" placeholder="••••••••" />
+      </label>
+
+      <button type="submit" class="{{baseClass}}__btn {{baseClass}}__btn--continuar">
+        Continuar
+      </button>
+    </form>
+
+    <!-- Hint para registro -->
+    <p class="{{baseClass}}__hint">
+      ¿No tienes cuenta?
+      <button type="button" class="{{baseClass}}__link" (click)="openRegister()">Crear una cuenta</button>
+    </p>
+  </div>
+</div>
+
+<!-- Modal de Registro -->
+<p-dialog
+  [(visible)]="registerVisible"
+  [modal]="true"
+  [style]="{ width: '420px' }"
+  styleClass="register-dialog"
+  header="Crear cuenta"
+  (onHide)="closeRegister()"
+>
+  <form [formGroup]="registerForm" (ngSubmit)="submitRegister()">
+    <div class="p-fluid">
+      <div class="p-field mb-3">
+        <label>Nombre</label>
+        <input pInputText formControlName="nombre" />
+        <small class="p-error" *ngIf="registerForm.get('nombre')?.invalid && registerForm.get('nombre')?.touched">
+          Nombre requerido
+        </small>
+      </div>
+
+      <div class="p-field mb-3">
+        <label>Email</label>
+        <input pInputText type="email" formControlName="email" />
+        <small class="p-error" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+          Email válido requerido
+        </small>
+      </div>
+
+      <div class="p-field mb-3">
+        <label>Contraseña</label>
+        <input pInputText type="password" formControlName="password" />
+        <small class="p-error" *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+          Contraseña requerida
+        </small>
+      </div>
+    </div>
+
+    <div class="register-dialog__actions">
+      <button pButton type="button" label="Cancelar" class="register-dialog__btn register-dialog__btn--cancel" (click)="closeRegister()"></button>
+      <button pButton type="submit" label="Crear cuenta" class="register-dialog__btn register-dialog__btn--save" [disabled]="registerForm.invalid"></button>
+    </div>
+  </form>
+</p-dialog>

@@ -1,0 +1,85 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [style]="{ width: '460px' }"
+  styleClass="stock-dialog"
+  header="{{ row ? 'Editar lote' : 'Nuevo lote' }}"
+  (onHide)="onHide()">
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="p-fluid">
+
+      <div class="p-field">
+        <label for="productoId">Producto</label>
+        <p-dropdown
+          inputId="productoId"
+          formControlName="productoId"
+          [options]="products"
+          optionLabel="nombre"
+          optionValue="id"
+          placeholder="Selecciona un producto">
+        </p-dropdown>
+        <small *ngIf="form.get('productoId')?.invalid && form.get('productoId')?.touched" class="p-error">
+          Selecciona un producto
+        </small>
+      </div>
+
+      <div class="p-field">
+        <label for="proveedorId">Proveedor</label>
+        <p-dropdown
+          inputId="proveedorId"
+          formControlName="proveedorId"
+          [options]="providers"
+          optionLabel="nombre"
+          optionValue="id"
+          placeholder="Selecciona un proveedor">
+        </p-dropdown>
+        <small *ngIf="form.get('proveedorId')?.invalid && form.get('proveedorId')?.touched" class="p-error">
+          Selecciona un proveedor
+        </small>
+      </div>
+
+      <div class="p-field">
+        <label for="precio">Precio</label>
+        <input id="precio" type="number" min="0" step="0.01" pInputText formControlName="precio" />
+        <small *ngIf="form.get('precio')?.invalid && form.get('precio')?.touched" class="p-error">
+          Ingresa un precio válido
+        </small>
+      </div>
+
+      <div class="p-field">
+        <label for="stock">Stock</label>
+        <input id="stock" type="number" min="0" step="1" pInputText formControlName="stock" />
+        <small *ngIf="form.get('stock')?.invalid && form.get('stock')?.touched" class="p-error">
+          Ingresa un stock válido
+        </small>
+      </div>
+
+      <div class="p-field">
+        <label for="lote">Lote</label>
+        <input id="lote" type="text" pInputText formControlName="lote" />
+        <small *ngIf="form.get('lote')?.invalid && form.get('lote')?.touched" class="p-error">
+          Lote requerido
+        </small>
+      </div>
+    </div>
+
+    <div class="stock-dialog__actions">
+      <button
+        pButton
+        type="button"
+        label="Cancelar"
+        class="stock-dialog__btn stock-dialog__btn--cancel"
+        (click)="onHide()">
+      </button>
+
+      <button
+        pButton
+        type="submit"
+        label="Guardar"
+        class="stock-dialog__btn stock-dialog__btn--save"
+        [disabled]="form.invalid">
+      </button>
+    </div>
+  </form>
+</p-dialog>
