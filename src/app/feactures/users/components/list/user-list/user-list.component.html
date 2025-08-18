@@ -2,88 +2,109 @@
 <p-confirmDialog></p-confirmDialog>
 
 <div class="mb-3">
-    <button pButton label="Nuevo usuario" icon="pi pi-plus" (click)="openForm()"></button>
+  <button pButton label="Nuevo usuario" icon="pi pi-plus" (click)="openForm()"></button>
 </div>
 
-<p-table class="{{baseClass}}__table" [value]="users" dataKey="id" [rows]="10" [rowsPerPageOptions]="[10,25,50]"
-    [paginator]="true" [loading]="loading">
+<p-table class="{{baseClass}}__table"
+         [value]="users"
+         dataKey="id"
+         [rows]="10"
+         [rowsPerPageOptions]="[10,25,50]"
+         [paginator]="true"
+         [loading]="loading"
+         [responsiveLayout]="'scroll'">
 
-    <ng-template #header>
-        <tr>
-            <th style="width:20%">Nombre</th>
-            <th style="width:20%">Email</th>
-            <th style="width:15%">Rol</th>
-            <th style="width:15%">Acciones</th>
-        </tr>
+  <!-- Cabecera con filtros -->
+  <ng-template pTemplate="header">
+    <tr>
+      <th style="width:20%">
+        Nombre
+        <p-columnFilter field="nombre" matchMode="contains" display="row" placeholder="Buscar nombre"></p-columnFilter>
+      </th>
+      <th style="width:20%">
+        Email
+        <p-columnFilter field="email" matchMode="contains" display="row" placeholder="Buscar email"></p-columnFilter>
+      </th>
+      <th style="width:15%">
+        Rol
+        <p-columnFilter field="rolNombre" matchMode="contains" display="row" placeholder="Buscar rol"></p-columnFilter>
+      </th>
+      <th style="width:15%">Acciones</th>
+    </tr>
+  </ng-template>
 
-        <tr></tr>
-    </ng-template>
+  <!-- Cuerpo -->
+  <ng-template pTemplate="body" let-u>
+    <tr>
+      <td>{{ u.nombre }}</td>
+      <td>{{ u.email }}</td>
+      <td>{{ u.rolNombre }}</td>
+      <td class="{{baseClass}}__actions">
+        <button pButton type="button" label="Editar" class="{{baseClass}}__btn {{baseClass}}__btn--edit"
+                (click)="openForm(u)">
+        </button>
 
-    <ng-template #body let-u>
-        <tr>
-            <td>{{ u.nombre }}</td>
-            <td>{{ u.email }}</td>
-            <td>{{ u.rolNombre }}</td>
-            <td class="{{baseClass}}__actions">
-                <button pButton type="button" label="Editar" class="{{baseClass}}__btn {{baseClass}}__btn--edit"
-                    (click)="openForm(u)">
-                </button>
+        <button pButton type="button" label="Eliminar" class="{{baseClass}}__btn {{baseClass}}__btn--delete"
+                (click)="delete(u.id)">
+        </button>
+      </td>
+    </tr>
+  </ng-template>
 
-                <button pButton type="button" label="Eliminar" class="{{baseClass}}__btn {{baseClass}}__btn--delete"
-                    (click)="delete(u.id)">
-                </button>
-            </td>
-        </tr>
-    </ng-template>
-
-    <ng-template #emptymessage>
-        <tr>
-            <td colspan="4">No hay usuarios registrados.</td>
-        </tr>
-    </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="4">No hay usuarios registrados.</td>
+    </tr>
+  </ng-template>
 </p-table>
 
 <!-- Modal crear/editar -->
-<p-dialog [(visible)]="formVisible" [modal]="true" [style]="{ width: '520px' }" styleClass="user-dialog"
-    [dismissableMask]="false" [closable]="true" header="{{ editing ? 'Editar usuario' : 'Crear cuenta' }}"
-    (onHide)="onCloseForm()">
+<p-dialog [(visible)]="formVisible"
+          [modal]="true"
+          [style]="{ width: '520px' }"
+          styleClass="user-dialog"
+          [dismissableMask]="false"
+          [closable]="true"
+          header="{{ editing ? 'Editar usuario' : 'Crear cuenta' }}"
+          (onHide)="onCloseForm()">
 
-    <form [formGroup]="form" (ngSubmit)="submit()">
-        <div class="p-fluid">
-            <div class="p-field mb-3">
-                <label for="nombre">Nombre</label>
-                <input id="nombre" type="text" pInputText formControlName="nombre" />
-            </div>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="p-fluid">
+      <div class="p-field mb-3">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" pInputText formControlName="nombre" />
+      </div>
 
-            <div class="p-field mb-3">
-                <label for="rol">Rol</label>
-                <p-dropdown inputId="rol" [options]="roleOptions" optionLabel="label" optionValue="value"
+      <div class="p-field mb-3">
+        <label for="rol">Rol</label>
+        <p-dropdown inputId="rol" [options]="roleOptions" optionLabel="label" optionValue="value"
                     formControlName="rolId" placeholder="Selecciona un rol">
-                </p-dropdown>
-            </div>
+        </p-dropdown>
+      </div>
 
-            <div class="p-field mb-3">
-                <label for="email">Email</label>
-                <input id="email" type="email" pInputText formControlName="email" />
-            </div>
+      <div class="p-field mb-3">
+        <label for="email">Email</label>
+        <input id="email" type="email" pInputText formControlName="email" />
+      </div>
 
-            <!-- Password solo en creación -->
-            <div class="p-field mb-3" *ngIf="!editing">
-                <label for="password">Contraseña</label>
-                <input id="password" type="password" pInputText formControlName="password" />
-            </div>
+      <!-- Password solo en creación -->
+      <div class="p-field mb-3" *ngIf="!editing">
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" pInputText formControlName="password" />
+      </div>
+    </div>
 
+    <div class="user-dialog__actions">
+      <button type="button" pButton label="Cancelar" class="user-dialog__btn user-dialog__btn--cancel"
+              (click)="onCloseForm()">
+      </button>
 
-        </div>
-
-        <div class="user-dialog__actions">
-            <button type="button" pButton label="Cancelar" class="user-dialog__btn user-dialog__btn--cancel"
-                (click)="onCloseForm()">
-            </button>
-
-            <button type="submit" pButton [label]="editing ? 'Guardar cambios' : 'Crear cuenta'"
-                class="user-dialog__btn user-dialog__btn--save" [disabled]="form.invalid || saving">
-            </button>
-        </div>
-    </form>
+      <button type="submit"
+              pButton
+              [label]="editing ? 'Guardar cambios' : 'Crear cuenta'"
+              class="user-dialog__btn user-dialog__btn--save"
+              [disabled]="form.invalid || saving">
+      </button>
+    </div>
+  </form>
 </p-dialog>

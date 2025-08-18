@@ -2,65 +2,90 @@
 <p-confirmDialog></p-confirmDialog>
 
 <div class="mb-3">
-    <button pButton label="Nuevo Lote" (click)="openForm()"></button>
+  <button pButton label="Nuevo Lote" (click)="openForm()"></button>
 </div>
 
-<p-table class="{{baseClass}}__table" [value]="stocks" dataKey="id" [rows]="10" [rowsPerPageOptions]="[10,25,50]"
-    [paginator]="true" [loading]="loading">
+<p-table
+  class="{{baseClass}}__table"
+  [value]="stocks"
+  dataKey="id"
+  [rows]="10"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  [paginator]="true"
+  [loading]="loading"
+  [responsiveLayout]="'scroll'"
+>
+  <!-- CABECERA -->
+  <ng-template pTemplate="header">
+    <tr>
+      <th style="width:15%">
+        Producto
+        <p-columnFilter field="productoNombre" matchMode="contains"></p-columnFilter>
+      </th>
+      <th style="width:15%">
+        Proveedor
+        <p-columnFilter field="proveedorNombre" matchMode="contains"></p-columnFilter>
+      </th>
+      <th style="width:12%">
+        Precio
+<!--        <p-columnFilter field="precio" matchMode="gte"></p-columnFilter>-->
+      </th>
+      <th style="width:10%">
+        Stock
+<!--        <p-columnFilter field="stock" matchMode="gte"></p-columnFilter>-->
+      </th>
+      <th style="width:10%">
+        Lote
+<!--        <p-columnFilter field="lote" matchMode="contains"></p-columnFilter>-->
+      </th>
+      <th style="width:15%">Acciones</th>
+    </tr>
+  </ng-template>
 
-    <ng-template #header>
-        <tr>
-            <th style="width:15%">Producto</th>
-            <th style="width:15%">Proveedor</th>
-            <th style="width:12%">Precio</th>
-            <th style="width:10%">Stock</th>
-            <th style="width:10%">Lote</th>
-            <th style="width:15%">Acciones</th>
+  <!-- CUERPO -->
+  <ng-template pTemplate="body" let-r>
+    <tr>
+      <td>{{ r.productoNombre }}</td>
+      <td>{{ r.proveedorNombre }}</td>
+      <td>${{ r.precio | number : '1.2-2' }}</td>
+      <td>{{ r.stock }}</td>
+      <td>{{ r.lote }}</td>
 
-        </tr>
-        <tr></tr>
-    </ng-template>
+      <td class="{{ baseClass }}__actions">
+        <button
+          pButton
+          type="button"
+          label="Editar"
+          class="{{ baseClass }}__btn {{ baseClass }}__btn--edit"
+          (click)="openForm(r)"
+        >
+        </button>
 
-    <ng-template #body let-r>
-        <tr>
-            <td>{{ r.productoNombre }}</td>
-            <td>{{ r.proveedorNombre }}</td>
-            <td>${{ r.precio | number:'1.2-2' }}</td>
-            <td>{{ r.stock }}</td>
-            <td>{{ r.lote }}</td>
+        <button
+          pButton
+          type="button"
+          label="Eliminar"
+          class="{{ baseClass }}__btn {{ baseClass }}__btn--delete"
+          (click)="delete(r.id)"
+        >
+        </button>
+      </td>
+    </tr>
+  </ng-template>
 
-            <td class="{{baseClass}}__actions">
-                <button pButton type="button" label="Editar" class="{{baseClass}}__btn {{baseClass}}__btn--edit"
-                    (click)="openForm(r)">
-                </button>
-
-                <button pButton type="button" label="Eliminar" class="{{baseClass}}__btn {{baseClass}}__btn--delete"
-                    (click)="delete(r.id)">
-                </button>
-            </td>
-        </tr>
-    </ng-template>
-
-    <ng-template #emptymessage>
-        <tr>
-            <td colspan="6">No hay movimientos de stock registrados.</td>
-        </tr>
-    </ng-template>
+  <!-- VACÍO -->
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="6">No hay movimientos de stock registrados.</td>
+    </tr>
+  </ng-template>
 </p-table>
 
-<!--
-Cuando tengas el formulario:
+<!-- FORMULARIO -->
 <app-stock-form
   [visible]="formVisible"
   [row]="selectedRow"
   (save)="saveStock($event)"
-  (close)="onCloseForm()">
-</app-stock-form>
--->
-
-<app-stock-form
-  [visible]="formVisible"
-  [row]="selectedRow"
-  (save)="saveStock($event)"
-  (close)="onCloseForm()">
+  (close)="onCloseForm()"
+>
 </app-stock-form>
