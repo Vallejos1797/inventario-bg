@@ -5,5 +5,10 @@ export interface LoginRequest {
 
 export interface LoginResponse {
   token: string;
-  role: string;
+  usuario: {
+    id: number;
+    nombre: string;
+    email: string;
+    rol: string;
+  };
 }

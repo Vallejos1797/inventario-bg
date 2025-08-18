@@ -1,24 +1,42 @@
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, CanActivate, CanActivateChild, GuardResult, MaybeAsync, Router, RouterStateSnapshot } from '@angular/router';
+import {
+  ActivatedRouteSnapshot,
+  CanActivate,
+  CanActivateChild,
+  Router,
+  RouterStateSnapshot
+} from '@angular/router';
 import { AuthService } from '../core/services/auth.service';
 
 @Injectable({
   providedIn: 'root'
 })
-export class AuthGuard implements CanActivate, CanActivateChild  {
+export class AuthGuard implements CanActivate, CanActivateChild {
 
   constructor(private authService: AuthService, private router: Router) {}
-  canActivateChild(childRoute: ActivatedRouteSnapshot, state: RouterStateSnapshot): MaybeAsync<GuardResult> {
-    return this.check(state.url);
+
+  canActivateChild(childRoute: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
+    return this.check(childRoute, state.url);
   }
 
-  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
-    return this.check(state.url);
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
+    return this.check(route, state.url);
   }
 
-  private check(url: string): boolean {
-    if (this.authService.isAuthenticated()) return true;
-    this.router.navigate(['/login'], { queryParams: { returnUrl: url } });
-    return false;
+  private check(route: ActivatedRouteSnapshot, url: string): boolean {
+    if (!this.authService.isAuthenticated()) {
+      this.router.navigate(['/login'], { queryParams: { returnUrl: url } });
+      return false;
+    }
+
+    // ✅ Si la ruta requiere rol
+    const requiredRole = route.data?.['role'] as string | undefined;
+    if (requiredRole && this.authService.getRole() !== requiredRole) {
+      // Redirigir a acceso denegado o a home
+      this.router.navigate(['/main/products']);
+      return false;
+    }
+
+    return true;
   }
 }

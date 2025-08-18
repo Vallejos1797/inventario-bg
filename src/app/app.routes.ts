@@ -21,19 +21,22 @@ export const routes: Routes = [
         path: 'providers',
         loadComponent: () =>
           import('../app/feactures/providers/components/list/list-providers/list-providers.component')
-            .then(m => m.ListProvidersComponent)
+            .then(m => m.ListProvidersComponent),
+        data: { role: 'Administrador' }  // 🔐 solo admin
       },
       {
         path: 'users',
         loadComponent: () =>
           import('../app/feactures/users/components/list/user-list/user-list.component')
-            .then(m => m.UserListComponent)
+            .then(m => m.UserListComponent),
+        data: { role: 'Administrador' }  // 🔐 solo admin
       },
       {
         path: 'stock',
         loadComponent: () =>
           import('../app/feactures/stock/components/list/stock-list/stock-list.component')
-            .then(m => m.StockListComponent)
+            .then(m => m.StockListComponent),
+        data: { role: 'Administrador' }  // 🔐 solo admin
       },
       { path: '', redirectTo: 'products', pathMatch: 'full' },
     ],
@@ -42,5 +45,6 @@ export const routes: Routes = [
   { path: '', redirectTo: 'main', pathMatch: 'full' },
   { path: '**', redirectTo: 'main', pathMatch: 'full' },
 ];
+
 // UserListComponent
 // ListProvidersComponent

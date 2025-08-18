@@ -1,27 +1,69 @@
-# InventarioFrontend
+🌐 BankTechTest – Frontend Web
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.7.
+Este proyecto corresponde al sistema web desarrollado en Angular 17+.
+Permite a los usuarios administradores gestionar productos, proveedores y usuarios, mientras que los proveedores administran sus productos y los compradores pueden visualizar el inventario.
 
-## Development server
+⚙️ Requisitos previos
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Antes de ejecutar el proyecto asegúrate de tener instalado:
 
-## Code scaffolding
+Node.js 20+
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Angular CLI 17+
 
-## Build
+Git (opcional, para clonar el repo)
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+📦 Instalación
 
-## Running unit tests
+Clona el repositorio:
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+git clone https://github.com/Vallejos1797/inventario-bg.git
+cd inventario-bg
 
-## Running end-to-end tests
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Instala las dependencias:
 
-## Further help
+npm install
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+🔑 Configuración
+
+Crea o edita el archivo src/environments/environment.ts con la URL del backend:
+
+export const environment = {
+production: false,
+apiUrl: 'http://localhost:5267/api' // URL del backend .NET
+};
+
+▶️ Ejecución en desarrollo
+
+Para correr el proyecto:
+
+ng serve -o
+
+
+Esto abrirá automáticamente en:
+
+http://localhost:4200
+
+🖥️ Funcionalidades principales
+
+Login de usuario (administrador, proveedor, comprador)
+
+Gestión de productos (CRUD)
+
+Gestión de proveedores (CRUD)
+
+Gestión de usuarios (solo administrador)
+
+Visualización de inventario y stock
+
+🧑‍💻 Desarrollo
+
+Puedes compilar con hot reload:
+
+ng serve
+
+
+Y para generar el build de producción:
+
+ng build --configuration production

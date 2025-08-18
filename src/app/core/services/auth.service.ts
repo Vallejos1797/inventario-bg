@@ -38,13 +38,20 @@ export class AuthService {
       })
       .pipe(
         tap(res => {
-          if (res.token) this.token = res.token;
-          if (res.role && isPlatformBrowser(this.platformId)) {
-            localStorage.setItem(ROLE_KEY, res.role);
+          if (res.token) {
+            this.token = res.token;
+            localStorage.setItem('auth_token', res.token);
+          }
+          if (res.usuario && res.usuario.rol) {
+            localStorage.setItem(ROLE_KEY, res.usuario.rol);
+          }
+          if (res.usuario && res.usuario.id) {
+            localStorage.setItem('user_id', res.usuario.id.toString());
           }
         })
       );
   }
+
 
   register(payload: RegisterRequest): Observable<RegisterResponse> {
     return this.http.post<RegisterResponse>(`${AUTH_URL}/register`, payload, {
@@ -76,5 +83,5 @@ export class AuthService {
   // register(payload: RegisterRequest): Observable<RegisterResponse> {
   //   return this.http.post<RegisterResponse>(`${AUTH_URL}/register`, payload);
   // }
-  
+
 }
