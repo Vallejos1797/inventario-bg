@@ -4,7 +4,6 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
 import { AuthService } from '../../core/services/auth.service';
-// import { UserService } from '../../core/services/user.service';
 
 import { LoginRequest } from '../interfaces/auth.interfaces';
 import { RegisterRequest } from '../interfaces/user.interface';
@@ -14,9 +13,8 @@ import { MessageService } from 'primeng/api';
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
 import { PasswordModule } from 'primeng/password';
-import { DialogModule } from 'primeng/dialog';   // ⬅️ mantenemos el modal
+import { DialogModule } from 'primeng/dialog';
 import { UserRole } from '../../core/models/role.enum';
-// ❌ Elimina DropdownModule porque ya no hay selector de rol
 
 @Component({
   selector: 'app-login',

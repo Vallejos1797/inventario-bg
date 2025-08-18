@@ -93,6 +93,16 @@
   gap: 8px;
 }
 
+.stock__actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.stock__lessThanFive {
+  background: red;
+}
+
 :host ::ng-deep .stock__btn.p-button {
   border-radius: 10px;
   height: 36px;
@@ -192,4 +202,6 @@
     font-size: 12px;
     padding: 0 0.5rem;
   }
+
+
 }

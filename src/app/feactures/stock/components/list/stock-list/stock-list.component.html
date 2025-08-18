@@ -28,15 +28,15 @@
       </th>
       <th style="width:12%">
         Precio
-<!--        <p-columnFilter field="precio" matchMode="gte"></p-columnFilter>-->
+        <!--        <p-columnFilter field="precio" matchMode="gte"></p-columnFilter>-->
       </th>
       <th style="width:10%">
         Stock
-<!--        <p-columnFilter field="stock" matchMode="gte"></p-columnFilter>-->
+        <!--        <p-columnFilter field="stock" matchMode="gte"></p-columnFilter>-->
       </th>
       <th style="width:10%">
         Lote
-<!--        <p-columnFilter field="lote" matchMode="contains"></p-columnFilter>-->
+        <!--        <p-columnFilter field="lote" matchMode="contains"></p-columnFilter>-->
       </th>
       <th style="width:15%">Acciones</th>
     </tr>
@@ -44,7 +44,8 @@
 
   <!-- CUERPO -->
   <ng-template pTemplate="body" let-r>
-    <tr>
+    <tr class="{{r.stock<5? baseClass+'__lessThanFive':'' }}">
+      <!--    <tr class="stock__lessThanFive">-->
       <td>{{ r.productoNombre }}</td>
       <td>{{ r.proveedorNombre }}</td>
       <td>${{ r.precio | number : '1.2-2' }}</td>
